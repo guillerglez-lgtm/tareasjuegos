@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cuestionario UD3 · Tipos de campeonatos</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:18px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;background:#f3f8fa;color:#0F2E3D}
+header{background:#005E91;color:#fff;border-bottom:8px solid #58B888;padding:20px}
+header div,main{max-width:760px;margin:auto}
+h1{margin:4px 0;font-size:1.5rem}
+main{padding:20px 14px 60px}
+.caja,fieldset{background:#fff;border:2px solid #d3e3ea;border-radius:12px;padding:16px;margin:0 0 16px}
+legend{float:left;width:100%;font-weight:700;margin-bottom:10px;padding:0}
+legend+*{clear:both}
+label.op{display:flex;gap:10px;padding:10px;border:2px solid #d3e3ea;border-radius:8px;margin-top:8px;cursor:pointer}
+label.op:has(:checked){border-color:#005E91;background:#e6f1f7}
+input[type=radio]{accent-color:#005E91;flex:none;width:20px;height:20px;margin:3px 0}
+input[type=text]{font:inherit;width:100%;padding:10px;border:2px solid #005E91;border-radius:8px}
+button{font:inherit;font-weight:700;background:#005E91;color:#fff;border:0;border-radius:8px;padding:13px 22px;cursor:pointer;margin:0 8px 8px 0}
+button.sec{background:#fff;color:#005E91;border:2px solid #005E91}
+#aviso{color:#a3261b;font-weight:700}
+.falta{border-color:#a3261b}
+.ok{border-left:8px solid #58B888}.mal{border-left:8px solid #c0392b}
+.nota{font-size:2rem;font-weight:800;margin:0}
+@media print{body{background:#fff;font-size:11pt}header{-webkit-print-color-adjust:exact;print-color-adjust:exact}.noimp{display:none}.caja,fieldset{break-inside:avoid;margin-bottom:8px;padding:10px}}
+</style></head><body>
+<header><div>Colegio Sta. Apolonia Crea Natura · Juegos TSEAS<h1>UD3 · Tipos de campeonatos</h1>30 preguntas · Para superarlo necesitas un 85 % (26 aciertos)</div></header>
+<main id="app"></main>
+<script>
+// Cada fila: pregunta, respuesta correcta y tres distractores
+const P=[
+["¿Qué es una ronda o jornada?","Un grupo de enfrentamientos tras el cual todos han jugado el mismo número de partidos (o con uno de diferencia)","Cada situación que decide un vencedor entre dos participantes","El programa con el día, la hora y la pista de todo el torneo","El conjunto de reglas que rigen los enfrentamientos"],
+["Las inscripciones, las instalaciones, el presupuesto y el material forman parte de…","La estructura externa","La estructura interna","El calendario o fixture","La participación estructurada"],
+["En la participación estructurada…","La organización decide quién juega contra quién","Cada participante elige a su rival","Unos juegan mientras otros descansan","Se divide a los participantes en grupos que alternan juego y descanso"],
+["Un torneo en el que unos juegan mientras otros descansan, sin esperar a que todos acaben, es de continuidad…","Consecutiva","Simultánea","Alternativa","Libre"],
+["¿Cuál de estos sistemas es el más equitativo y con menor influencia de la suerte?","Por puntos (liga)","Eliminación simple","Doble eliminación","Eliminación con repesca"],
+["¿Cuál es un inconveniente de la liga?","Necesita muchas fechas e instalaciones","Los menos hábiles quedan fuera enseguida","La suerte del sorteo influye mucho","El calendario depende de los retos de los jugadores"],
+["¿Por qué se asigna a cada equipo un número por sorteo?","Porque es más fácil trabajar con números que con nombres al hacer el calendario","Para decidir los puntos que vale cada victoria","Para fijar los cabezas de serie de la liga","Para elegir al director del campeonato"],
+["¿Qué debe quedar claro antes de empezar una liga?","La puntuación y la forma de deshacer los empates","El nombre del campeón del año anterior como referencia","El número de partidos que ganará cada equipo","Los rivales que elegirá libremente cada equipo"],
+["¿Qué sistema de puntuación (victoria, empate, derrota) prima la participación?","2 – 2 – 1","2 – 1 – 0","3 – 1 – 0","1 – 0 – 0"],
+["En el método rotativo con un número par de equipos…","Un equipo queda fijo y los demás giran un puesto en cada jornada","Todos los equipos giran dos puestos en cada jornada","Se añade un equipo ficticio llamado 0","Se sortean los emparejamientos en cada jornada"],
+["Con un número impar de equipos en el método rotativo…","Se añade un hueco ficticio y quien se empareja con él descansa","Se elimina por sorteo a un equipo","Un equipo juega dos partidos en cada jornada","Se juega siempre a doble vuelta"],
+["¿Cuántos partidos hay en una liga a una vuelta con 10 equipos?","45","90","50","9"],
+["¿Cuántas jornadas tiene una liga a una vuelta con 7 equipos?","7","6","8","21"],
+["¿Qué caracteriza a la liga no competitiva?","Cada jugador elige rival entre los libres y los resultados no se publican","Los resultados se publican en el tablón tras cada jornada","Quien pierde dos partidos queda eliminado","Hay un calendario fijo con árbitro en cada encuentro"],
+["En una eliminatoria simple de 17 participantes, sin partido por el tercer puesto, ¿cuántos partidos se juegan?","16","17","15","32"],
+["¿Cuántas rondas necesita una eliminatoria con 20 participantes?","5","4","10","19"],
+["En un cuadro de 12 participantes, ¿cuántos quedan exentos en la primera ronda?","4","2","6","8"],
+["¿Para qué sirven los cabezas de serie?","Para que los mejores no se crucen en las primeras rondas","Para que los menos hábiles jueguen más partidos","Para decidir los desempates en la final","Para que los mejores no tengan que jugar la final"],
+["En la doble eliminación, un participante queda fuera cuando…","Pierde dos veces","Pierde su primer partido","Pierde contra un finalista","Termina último en la fase de grupos"],
+["¿Qué es la rueda de consolación?","Una eliminatoria aparte para quienes solo han jugado uno o dos partidos","Un cuadro de perdedores cuyo ganador llega a la gran final","Una liga entre los finalistas","Un partido extra para deshacer el empate en la final"],
+["En la eliminación con repesca, ¿qué se disputan quienes perdieron contra los finalistas?","El tercer y cuarto puesto","Una segunda oportunidad de ganar el título","El acceso a la gran final","El puesto de cabeza de serie"],
+["En los campeonatos por extensión…","Los participantes se retan libremente para subir puestos, sin calendario fijo","Todos juegan contra todos en fechas fijadas","Cada derrota supone la eliminación","La organización programa todos los partidos"],
+["¿Cuál es un inconveniente de los torneos por extensión?","Con el tiempo se forman bloques y se juega siempre con los mismos","Exigen mucho trabajo diario de programación","Eliminan pronto a los menos hábiles","No se puede modificar su duración"],
+["En la normativa habitual de retos, si el retador pierde…","Todo queda igual","Intercambia el puesto con el retado","Baja al último puesto","Queda eliminado del torneo"],
+["Para evitar atascos en el torneo en escalera, tras el primer partido, antes de retar a alguien de delante hay que…","Haber ganado antes a alguien de detrás","Haber perdido contra alguien de delante","Esperar una semana sin jugar","Pedir permiso al rival de detrás"],
+["En el torneo en pirámide, lo habitual es retar a alguien…","De la fila inmediatamente superior","De la cima, sea cual sea tu fila","De dos o más filas por debajo","Del anillo más exterior"],
+["¿Cómo es un torneo en chimenea?","Los mejores forman una escalera por encima del resto, ordenado en pirámide","Varios anillos concéntricos con la meta en el centro","Una única fila vertical con todos los participantes","Una pirámide con la cima formada por una fila de varios puestos"],
+["En el torneo en telaraña, el objetivo es…","Llegar al centro","Llegar a la banda más exterior","Completar todos los cruces de la red","Ocupar la base de la estructura"],
+["16 equipos juegan 4 grupos de 4 (una vuelta) y después cuartos, semifinales y final. ¿Cuántos partidos hay en total?","31","24","120","15"],
+["Tienes 32 parejas de pádel en un hotel y una sola tarde. ¿Qué sistema es el más adecuado?","Eliminación simple o directa","Liga a doble vuelta","Liga a una vuelta","Telaraña de dos semanas"]];
+const MIN=26, KEY="cuest_ud3_campeonatos_v1", app=document.getElementById("app");
+const mezcla=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=t=>t.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let E=null; try{E=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+const guarda=()=>{try{localStorage.setItem(KEY,JSON.stringify(E))}catch(e){}};
+const bien=i=>E.r[i]===0;
+const aciertos=()=>P.filter((_,i)=>bien(i)).length;
+const pct=n=>Math.round(n/P.length*100);
+function inicio(){
+ app.innerHTML=`<div class="caja"><p>Contesta todas las preguntas y pulsa Corregir. Si no llegas al 85 %, repetirás solo las falladas. Las respuestas correctas se muestran cuando lo superes.</p><label for="nom">Nombre y apellidos</label><input type="text" id="nom" autocomplete="name"><p id="aviso" role="alert"></p><button id="go">Empezar</button></div>`;
+ document.getElementById("go").onclick=()=>{const n=document.getElementById("nom").value.trim();
+  if(!n){document.getElementById("aviso").textContent="Escribe tu nombre para empezar.";return}
+  E={n,r:{},hist:[],pend:mezcla(P.map((_,i)=>i)),fase:"test"};nuevaRonda();};
+}
+function nuevaRonda(){
+ // Posiciones de la correcta repartidas entre A, B, C y D
+ const pos=mezcla(E.pend.map((_,k)=>k%4));
+ E.orden={};E.pend.forEach((i,k)=>{const o=mezcla([1,2,3]);o.splice(pos[k],0,0);E.orden[i]=o;delete E.r[i]});
+ E.fase="test";guarda();test();
+}
+function test(){
+ app.innerHTML=`<p><b>Intento ${E.hist.length+1}</b> · ${E.pend.length} preguntas</p>`+E.pend.map((i,k)=>`<fieldset id="f${i}"><legend>${k+1}. ${esc(P[i][0])}</legend>${E.orden[i].map((o,x)=>`<label class="op"><input type="radio" name="q${i}" value="${o}" ${E.r[i]===o?"checked":""}><span>${"ABCD"[x]}) ${esc(P[i][o+1])}</span></label>`).join("")}</fieldset>`).join("")+`<p id="aviso" role="alert"></p><button id="corr">Corregir</button>`;
+ app.onchange=e=>{if(e.target.type!=="radio")return;const i=+e.target.name.slice(1);E.r[i]=+e.target.value;document.getElementById("f"+i).classList.remove("falta");guarda()};
+ document.getElementById("corr").onclick=()=>{
+  const f=E.pend.filter(i=>E.r[i]===undefined);
+  if(f.length){f.forEach(i=>document.getElementById("f"+i).classList.add("falta"));document.getElementById("aviso").textContent=`Te faltan ${f.length} preguntas por contestar (marcadas en rojo).`;document.getElementById("f"+f[0]).scrollIntoView({behavior:"smooth"});return}
+  E.hist.push(aciertos());E.fase=aciertos()>=MIN?"fin":"repaso";guarda();pinta();scrollTo(0,0);
+ };
+}
+function repaso(){
+ const f=P.map((_,i)=>i).filter(i=>!bien(i)),n=aciertos();
+ app.innerHTML=`<div class="caja mal"><p class="nota">${n}/30 · ${pct(n)} %</p><p>Todavía no llegas al 85 %. Repasa estos contenidos y vuelve a contestar las ${f.length} preguntas falladas:</p><ul>${f.map(i=>`<li>${esc(P[i][0])}</li>`).join("")}</ul><button id="re">Repetir las falladas</button></div>`;
+ document.getElementById("re").onclick=()=>{E.pend=mezcla(f);nuevaRonda();scrollTo(0,0)};
+}
+function fin(){
+ const n=aciertos(),p=E.hist[0];
+ app.innerHTML=`<div class="caja ok"><p class="nota">Superado: ${n}/30 · ${pct(n)} %</p><p><b>${esc(E.n)}</b> · ${E.fecha||(E.fecha=new Date().toLocaleString("es-ES"),guarda(),E.fecha)}<br>Primer intento: ${p}/30 (${pct(p)} %) · Intentos: ${E.hist.length}</p><div class="noimp"><button id="pdf">Generar PDF</button><button id="otro" class="sec">Empezar de nuevo</button><p>En la ventana de impresión elige «Guardar como PDF». En iPhone o iPad, amplía la vista previa y compártela para guardarla.</p></div></div>`+P.map((q,i)=>`<div class="caja ${bien(i)?"ok":"mal"}"><b>${i+1}. ${esc(q[0])}</b><br>${bien(i)?"✔ Acertada: ":"✘ Tu respuesta: "+esc(q[E.r[i]+1])+"<br>Correcta: "}${esc(q[1])}</div>`).join("");
+ document.getElementById("pdf").onclick=()=>{const t=document.title;document.title="UD3_"+E.n.replace(/\s+/g,"_");print();setTimeout(()=>document.title=t,1000)};
+ const b=document.getElementById("otro");b.onclick=()=>{if(b.dataset.ok){E=null;try{localStorage.removeItem(KEY)}catch(e){}inicio();scrollTo(0,0)}else{b.dataset.ok=1;b.textContent="Pulsa otra vez para borrar el resultado"}};
+}
+function pinta(){app.onchange=null;!E?inicio():E.fase==="test"?test():E.fase==="repaso"?repaso():fin()}
+pinta();
+</script></body></html>
